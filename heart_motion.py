@@ -4,59 +4,66 @@ import pyttsx3
 import pandas as pd
 from datetime import datetime
 
-# 1. SETUP THE LOGBOOK SLOTS
+# --- CONFIGURATION ---
+THRESHOLD = 40    # Teen POTS threshold (+40 BPM)
+address = "DC:D5:44:A5:18:59"
 HR_UUID = "00002a37-0000-1000-8000-00805f9b34fb"
-CALIBRATION_LIMIT = 20
-baseline_hr = None
+
+# --- GLOBAL STORAGE ---
+baseline_hr = 0
 reading_history = []
 log_data = {"Time": [], "BPM": [], "Status": []} 
 
 def callback(sender, data):
     global baseline_hr
+    
     current_hr = data[1]
     engine = pyttsx3.init() 
-    
-    # 2. GET THE TIME FOR THE LOG
     now = datetime.now().strftime("%H:%M:%S")
 
-    if baseline_hr is None:
-        reading_history.append(current_hr)
-        print(f"Calibrating... ({len(reading_history)}/{CALIBRATION_LIMIT})")
-        
-        # Log the calibration data
-        log_data["Time"].append(now)
-        log_data["BPM"].append(current_hr)
-        log_data["Status"].append("Calibrating")
+    # 1. Update history for the Rolling Average
+    reading_history.append(current_hr)
+    if len(reading_history) > 50:
+        reading_history.pop(0)
 
-        if len(reading_history) >= CALIBRATION_LIMIT:
-            baseline_hr = sum(reading_history) / len(reading_history)
-            print(f"--- Baseline: {baseline_hr:.1f} BPM ---")
-            engine.say("Calibration complete.")
-            engine.runAndWait()
-    else:
+    # 2. Calculate the average baseline
+    baseline_hr = sum(reading_history) / len(reading_history)
+
+    # 3. Triage Logic (Starts after 20 readings)
+    if len(reading_history) >= 20:
         diff = current_hr - baseline_hr
-        status = "SPIKE" if diff >= 30 else "Normal"
-        print(f"BPM: {current_hr} | Change: +{diff:.1f}")
+        status = "SPIKE" if diff >= THRESHOLD else "Normal"
         
-        # Log the monitoring data
+        print(f"BPM: {current_hr} | Avg: {baseline_hr:.1f} | Diff: +{diff:.1f} | {status}")
+
+        if diff >= THRESHOLD:
+            print("!!! POTS SPIKE DETECTED !!!")
+            engine.say("POTS Spike detected. Please sit down.")
+            engine.runAndWait()
+            
+        # Log data to dictionary
         log_data["Time"].append(now)
         log_data["BPM"].append(current_hr)
         log_data["Status"].append(status)
+    else:
+        # Initial learning phase
+        print(f"Calibrating Baseline... ({len(reading_history)}/20)")
+        log_data["Time"].append(now)
+        log_data["BPM"].append(current_hr)
+        log_data["Status"].append("Learning")
 
-        if diff >= 30:
-            print("!!! SPIKE !!!")
-            engine.say("Please sit down.")
-            engine.runAndWait()
-
-    # 3. ACTUALLY SAVE THE FILE (This was the missing piece!)
+    # 4. Save to CSV every second
     pd.DataFrame(log_data).to_csv("heart_log.csv", index=False)
 
 async def main(address):
     async with BleakClient(address) as client:
-        print("Connected! Monitoring...")
+        print(f"Connected! Sync-Triage is monitoring your heart rate...")
         await client.start_notify(HR_UUID, callback)
         while True:
             await asyncio.sleep(1)
 
-address = "DC:D5:44:A5:18:59"
-asyncio.run(main(address))
+# Run the app
+try:
+    asyncio.run(main(address))
+except KeyboardInterrupt:
+    print("\nMonitoring stopped. Data saved to heart_log.csv.")
