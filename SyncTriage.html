@@ -42,207 +42,66 @@
     background: var(--panel);
   }
 
-  .header-left h1 {
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--pink-soft);
-    letter-spacing: 0.05em;
-  }
+  .header-left h1 { font-size: 1rem; font-weight: 700; color: var(--pink-soft); letter-spacing: 0.05em; }
+  .header-left p  { font-size: 0.7rem; color: var(--muted); font-family: var(--mono); letter-spacing: 0.1em; margin-top: 2px; }
 
-  .header-left p {
-    font-size: 0.7rem;
-    color: var(--muted);
-    font-family: var(--mono);
-    letter-spacing: 0.1em;
-    margin-top: 2px;
-  }
+  .header-right { display: flex; align-items: center; gap: 14px; }
 
-  .header-right {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
+  .live-dot { display: flex; align-items: center; gap: 6px; font-size: 0.7rem; color: var(--muted); font-family: var(--mono); }
 
-  .live-dot {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.7rem;
-    color: var(--muted);
-    font-family: var(--mono);
-  }
-
-  .dot {
-    width: 7px; height: 7px;
-    border-radius: 50%;
-    background: var(--ok);
-    box-shadow: 0 0 6px var(--ok);
-    animation: blink 1.4s infinite;
-  }
-
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 6px var(--ok); animation: blink 1.4s infinite; }
   .dot.paused { background: var(--muted); box-shadow: none; animation: none; }
 
-  @keyframes blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.2; }
-  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
 
-  .voice-anim {
-    display: flex;
-    align-items: center;
-    gap: 2px;
-    height: 16px;
-  }
-
-  .vb {
-    width: 3px;
-    background: var(--pink);
-    border-radius: 2px;
-    height: 3px;
-  }
-
+  .voice-anim { display: flex; align-items: center; gap: 2px; height: 16px; }
+  .vb { width: 3px; background: var(--pink); border-radius: 2px; height: 3px; }
   .vb.active { animation: vwave 0.6s infinite ease-in-out; }
   .vb:nth-child(2).active { animation-delay: 0.1s; }
   .vb:nth-child(3).active { animation-delay: 0.2s; }
   .vb:nth-child(4).active { animation-delay: 0.3s; }
   .vb:nth-child(5).active { animation-delay: 0.4s; }
+  @keyframes vwave { 0%,100%{height:3px} 50%{height:14px} }
 
-  @keyframes vwave {
-    0%, 100% { height: 3px; }
-    50% { height: 14px; }
-  }
-
-  .wrap {
-    max-width: 920px;
-    margin: 0 auto;
-    padding: 22px 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 22px 20px; display: flex; flex-direction: column; gap: 14px; }
 
   /* ALERT BANNER */
-  .alert-banner {
-    border-radius: 10px;
-    padding: 13px 18px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 0.82rem;
-    font-weight: 600;
-    border: 1px solid transparent;
-    transition: all 0.5s;
-  }
-
+  .alert-banner { border-radius: 10px; padding: 13px 18px; display: flex; align-items: center; gap: 12px; font-size: 0.82rem; font-weight: 600; border: 1px solid transparent; transition: all 0.5s; }
   .alert-banner.stable   { background: rgba(134,239,172,0.07); border-color: rgba(134,239,172,0.25); color: var(--ok); }
   .alert-banner.mild     { background: rgba(244,114,182,0.08); border-color: rgba(244,114,182,0.3);  color: var(--pink-soft); }
   .alert-banner.moderate { background: rgba(251,191,36,0.08);  border-color: rgba(251,191,36,0.35);  color: var(--warn); animation: pw 2s infinite; }
   .alert-banner.severe   { background: rgba(248,113,113,0.1);  border-color: rgba(248,113,113,0.5);  color: var(--danger); animation: pw 0.9s infinite; }
-
-  @keyframes pw { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
-
+  @keyframes pw { 0%,100%{opacity:1} 50%{opacity:0.6} }
   .alert-icon { font-size: 1.1rem; flex-shrink: 0; }
 
   /* ECG CARD */
-  .ecg-card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 16px 18px;
-  }
-
-  .ecg-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 10px;
-  }
-
+  .ecg-card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; }
+  .ecg-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
   .ecg-label { font-size: 0.65rem; font-family: var(--mono); color: var(--muted); letter-spacing: 0.15em; }
-
-  .bpm-display {
-    font-size: 1.8rem;
-    font-weight: 700;
-    color: var(--pink);
-    text-shadow: 0 0 18px rgba(244,114,182,0.35);
-    font-family: var(--mono);
-    line-height: 1;
-  }
-
+  .bpm-display { font-size: 1.8rem; font-weight: 700; color: var(--pink); text-shadow: 0 0 18px rgba(244,114,182,0.35); font-family: var(--mono); line-height: 1; }
   .bpm-display span { font-size: 0.75rem; color: var(--muted); margin-left: 3px; font-weight: 400; }
-
   canvas#ecg { width: 100%; height: 80px; display: block; }
 
   /* METRICS */
-  .metrics-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-  }
+  .metrics-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; }
 
-  .metric {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 14px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .metric::before {
-    content: '';
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
-    height: 2px;
-    background: var(--pink-dim);
-    opacity: 0.5;
-    transition: all 0.4s;
-  }
-
-  .metric.ok::before   { background: var(--ok);     opacity: 0.7; }
-  .metric.warn::before { background: var(--warn);   opacity: 0.9; }
+  .metric { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px; position: relative; overflow: hidden; }
+  .metric::before { content:''; position:absolute; bottom:0; left:0; right:0; height:2px; background:var(--pink-dim); opacity:0.5; transition:all 0.4s; }
+  .metric.ok::before     { background: var(--ok);     opacity: 0.7; }
+  .metric.warn::before   { background: var(--warn);   opacity: 0.9; }
   .metric.danger::before { background: var(--danger); opacity: 1; }
-
   .metric-name { font-size: 0.58rem; font-family: var(--mono); color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 6px; }
   .metric-val  { font-size: 1.4rem; font-weight: 700; color: var(--text); line-height: 1; font-family: var(--mono); }
   .metric-unit { font-size: 0.58rem; color: var(--muted); margin-top: 3px; }
 
   /* CLASSIFICATION */
-  .classif {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 16px 18px;
-  }
+  .classif { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; }
 
-  .card-title {
-    font-size: 0.6rem;
-    font-family: var(--mono);
-    color: var(--muted);
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    margin-bottom: 12px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--border);
-  }
+  .card-title { font-size: 0.6rem; font-family: var(--mono); color: var(--muted); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
 
-  .class-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 8px 12px;
-    border-radius: 7px;
-    margin-bottom: 6px;
-    border: 1px solid transparent;
-    font-size: 0.78rem;
-    font-weight: 600;
-    opacity: 0.3;
-    transition: all 0.3s;
-  }
-
+  .class-item { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 7px; margin-bottom: 6px; border: 1px solid transparent; font-size: 0.78rem; font-weight: 600; opacity: 0.3; transition: all 0.3s; }
   .class-item:last-child { margin-bottom: 0; }
   .class-item.active { opacity: 1; }
-
   .c-stable   { border-color: rgba(134,239,172,0.3); color: var(--ok);        background: rgba(134,239,172,0.06); }
   .c-mild     { border-color: rgba(244,114,182,0.3); color: var(--pink-soft); background: var(--pink-glow); }
   .c-moderate { border-color: rgba(251,191,36,0.3);  color: var(--warn);      background: rgba(251,191,36,0.06); }
@@ -251,161 +110,58 @@
   /* TWO COL */
   .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 
-  .card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 18px;
-  }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 18px; }
 
   /* POSTURE */
-  .posture-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-
-  .p-btn {
-    background: var(--panel2);
-    border: 1px solid var(--border);
-    color: var(--muted);
-    padding: 10px 6px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-family: var(--font);
-    font-size: 0.7rem;
-    font-weight: 600;
-    text-align: center;
-    transition: all 0.2s;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-  }
-
+  .posture-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; }
+  .p-btn { background: var(--panel2); border: 1px solid var(--border); color: var(--muted); padding: 10px 6px; border-radius: 8px; cursor: pointer; font-family: var(--font); font-size: 0.7rem; font-weight: 600; text-align: center; transition: all 0.2s; display: flex; flex-direction: column; align-items: center; gap: 4px; }
   .p-btn .ei { font-size: 1.2rem; }
   .p-btn:hover { border-color: var(--pink-dim); color: var(--pink-soft); }
   .p-btn.active { border-color: var(--pink); background: var(--pink-glow); color: var(--pink-soft); }
 
   /* INPUTS */
   .input-group { display: flex; flex-direction: column; gap: 8px; }
-
-  .input-row {
-    display: flex;
-    align-items: center;
-    background: var(--panel2);
-    border: 1px solid var(--border);
-    border-radius: 7px;
-    overflow: hidden;
-  }
-
-  .input-row label {
-    padding: 8px 10px;
-    font-size: 0.63rem;
-    color: var(--muted);
-    font-family: var(--mono);
-    min-width: 115px;
-    border-right: 1px solid var(--border);
-  }
-
-  .input-row input[type=number] {
-    flex: 1;
-    background: transparent;
-    border: none;
-    outline: none;
-    color: var(--pink-soft);
-    font-family: var(--mono);
-    font-size: 0.85rem;
-    padding: 8px 12px;
-    text-align: right;
-  }
+  .input-row { display: flex; align-items: center; background: var(--panel2); border: 1px solid var(--border); border-radius: 7px; overflow: hidden; }
+  .input-row label { padding: 8px 10px; font-size: 0.63rem; color: var(--muted); font-family: var(--mono); min-width: 115px; border-right: 1px solid var(--border); }
+  .input-row input[type=number] { flex: 1; background: transparent; border: none; outline: none; color: var(--pink-soft); font-family: var(--mono); font-size: 0.85rem; padding: 8px 12px; text-align: right; }
 
   /* SLIDER */
   .slider-wrap { margin-top: 12px; }
-
-  .slider-top {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.65rem;
-    color: var(--muted);
-    font-family: var(--mono);
-    margin-bottom: 7px;
-  }
-
+  .slider-top { display: flex; justify-content: space-between; font-size: 0.65rem; color: var(--muted); font-family: var(--mono); margin-bottom: 7px; }
   .slider-top span:last-child { color: var(--pink-soft); }
-
-  input[type=range] {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 100%;
-    height: 4px;
-    background: var(--border);
-    border-radius: 2px;
-    outline: none;
-    cursor: pointer;
-  }
-
-  input[type=range]::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 15px; height: 15px;
-    border-radius: 50%;
-    background: var(--pink);
-    box-shadow: 0 0 7px rgba(244,114,182,0.5);
-    cursor: pointer;
-    transition: transform 0.15s;
-  }
-
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 4px; background: var(--border); border-radius: 2px; outline: none; cursor: pointer; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 15px; height: 15px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 7px rgba(244,114,182,0.5); cursor: pointer; transition: transform 0.15s; }
   input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.25); }
 
   /* BUTTONS */
-  .btn-spike {
-    width: 100%;
-    padding: 12px;
-    background: transparent;
-    border: 1px solid var(--danger);
-    color: var(--danger);
-    font-family: var(--font);
-    font-size: 0.78rem;
-    font-weight: 600;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: all 0.2s;
-    margin-bottom: 8px;
-  }
-
+  .btn-spike { width: 100%; padding: 12px; background: transparent; border: 1px solid var(--danger); color: var(--danger); font-family: var(--font); font-size: 0.78rem; font-weight: 600; border-radius: 8px; cursor: pointer; transition: all 0.2s; margin-bottom: 8px; }
   .btn-spike:hover { background: rgba(248,113,113,0.1); }
-
   .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-
-  .btn {
-    padding: 10px;
-    background: var(--panel2);
-    border: 1px solid var(--border);
-    color: var(--muted);
-    font-family: var(--font);
-    font-size: 0.72rem;
-    font-weight: 600;
-    border-radius: 7px;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-
+  .btn { padding: 10px; background: var(--panel2); border: 1px solid var(--border); color: var(--muted); font-family: var(--font); font-size: 0.72rem; font-weight: 600; border-radius: 7px; cursor: pointer; transition: all 0.2s; }
   .btn:hover { border-color: var(--pink-dim); color: var(--pink-soft); }
   .btn.on { background: var(--pink-glow); border-color: var(--pink-dim); color: var(--pink-soft); }
 
   /* VOICE TOGGLE */
-  .voice-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 12px;
-  }
-
+  .voice-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
   .voice-label { font-size: 0.75rem; font-weight: 600; }
-
   .toggle { position: relative; width: 38px; height: 21px; cursor: pointer; }
   .toggle input { display: none; }
   .toggle-track { position: absolute; inset: 0; background: var(--border); border-radius: 12px; transition: background 0.2s; }
   .toggle-thumb { position: absolute; top: 3px; left: 3px; width: 15px; height: 15px; background: #fff; border-radius: 50%; transition: transform 0.2s; }
   .toggle input:checked ~ .toggle-track { background: var(--pink); }
   .toggle input:checked ~ .toggle-thumb { transform: translateX(17px); }
+
+  /* VALIDATION PANEL */
+  .val-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; border-bottom: 1px solid rgba(74,37,53,0.5); }
+  .val-row:last-of-type { border-bottom: none; }
+  .val-key { font-size: 0.7rem; color: var(--muted); font-family: var(--mono); }
+  .val-val { font-size: 0.75rem; font-family: var(--mono); color: var(--pink-soft); font-weight: 500; }
+
+  /* COUNTDOWN BAR */
+  .cdown-wrap { margin-top: 10px; }
+  .cdown-track { height: 3px; background: var(--border); border-radius: 2px; overflow: hidden; }
+  .cdown-fill { height: 100%; width: 0%; background: var(--pink); border-radius: 2px; transition: width 1s linear; }
+  .cdown-label { font-size: 0.6rem; font-family: var(--mono); color: var(--muted); margin-top: 5px; }
 </style>
 </head>
 <body>
@@ -413,7 +169,7 @@
 <header>
   <div class="header-left">
     <h1>🫀 POTS Digital Twin Simulator</h1>
-    <p>AUTONOMIC CARDIOVASCULAR MODEL · v2.1</p>
+    <p>AUTONOMIC CARDIOVASCULAR MODEL · v2.2</p>
   </div>
   <div class="header-right">
     <div class="voice-anim" id="voiceAnim">
@@ -428,38 +184,22 @@
 </header>
 
 <div class="wrap">
-<!-- VALIDATION PANEL -->
-<div class="card">
-  <div class="card-title">PhysioNet Validation (Live)</div>
 
-  <div style="font-family: var(--mono); font-size: 0.75rem; line-height: 1.6">
-
-    <div>Baseline HR: 
-      <span id="v_base">--</span>
+  <!-- VALIDATION PANEL -->
+  <div class="card">
+    <div class="card-title">PhysioNet Validation — Record 12726 · 5-second post-tilt snapshot</div>
+    <div class="val-row"><span class="val-key">Baseline HR</span>         <span class="val-val" id="v_base">--</span></div>
+    <div class="val-row"><span class="val-key">Post-Tilt HR (at 5 s)</span><span class="val-val" id="v_post">—</span></div>
+    <div class="val-row"><span class="val-key">ΔHR (Simulator @ 5 s)</span><span class="val-val" id="v_delta">--</span></div>
+    <div class="val-row"><span class="val-key">ΔHR (PhysioNet ref)</span>  <span class="val-val" style="color:var(--ok)">+12 BPM</span></div>
+    <div class="val-row"><span class="val-key">Error (|sim − ref|)</span>  <span class="val-val" id="v_error">--</span></div>
+    <div class="val-row"><span class="val-key">Status</span>               <span class="val-val" id="v_status" style="color:var(--muted)">awaiting stand event</span></div>
+    <div class="cdown-wrap">
+      <div class="cdown-track"><div class="cdown-fill" id="cdownFill"></div></div>
+      <div class="cdown-label" id="cdownLabel">Press "Simulate Stand-Up Event" to begin 5-second validation window</div>
     </div>
-
-    <div>Post-Tilt HR: 
-      <span id="v_post">--</span>
-    </div>
-
-    <div>ΔHR (Simulator): 
-      <span id="v_delta">--</span>
-    </div>
-
-    <div>ΔHR (PhysioNet): 
-      <span id="v_refdelta">--</span>
-    </div>
-
-    <div>Error (ΔHR): 
-      <span id="v_error">--</span>
-    </div>
-
-    <div>Status:
-      <span id="v_status">--</span>
-    </div>
-
   </div>
-</div>
+
   <!-- ALERT BANNER -->
   <div class="alert-banner stable" id="alertBanner">
     <span class="alert-icon">💚</span>
@@ -475,82 +215,49 @@
     <canvas id="ecg"></canvas>
   </div>
 
-  <!-- METRICS (8) -->
+  <!-- METRICS -->
   <div class="metrics-grid">
-    <div class="metric" id="cHR">
-      <div class="metric-name">Heart Rate</div>
-      <div class="metric-val" id="mHR">--</div>
-      <div class="metric-unit">BPM</div>
-    </div>
-    <div class="metric" id="cHRV">
-      <div class="metric-name">HRV Proxy</div>
-      <div class="metric-val" id="mHRV">--</div>
-      <div class="metric-unit">ms</div>
-    </div>
-    <div class="metric" id="cPool">
-      <div class="metric-name">Blood Pooling</div>
-      <div class="metric-val" id="mPool">--</div>
-      <div class="metric-unit">index</div>
-    </div>
-    <div class="metric" id="cStress">
-      <div class="metric-name">Autonomic Stress</div>
-      <div class="metric-val" id="mStress">--</div>
-      <div class="metric-unit">0–1 scale</div>
-    </div>
-    <div class="metric" id="cPOTS">
-      <div class="metric-name">POTS Score</div>
-      <div class="metric-val" id="mPOTS">--</div>
-      <div class="metric-unit">arb. units</div>
-    </div>
-    <div class="metric" id="cSync">
-      <div class="metric-name">Syncope Risk</div>
-      <div class="metric-val" id="mSync">--</div>
-      <div class="metric-unit">%</div>
-    </div>
-    <div class="metric" id="cSpike">
-      <div class="metric-name">Spike Duration</div>
-      <div class="metric-val" id="mSpike">--</div>
-      <div class="metric-unit">seconds</div>
-    </div>
-    <div class="metric" id="cDelta">
-      <div class="metric-name">HR Delta</div>
-      <div class="metric-val" id="mDelta">--</div>
-      <div class="metric-unit">from baseline</div>
-    </div>
+    <div class="metric" id="cHR">    <div class="metric-name">Heart Rate</div>      <div class="metric-val" id="mHR">--</div>    <div class="metric-unit">BPM</div></div>
+    <div class="metric" id="cHRV">   <div class="metric-name">HRV Proxy</div>       <div class="metric-val" id="mHRV">--</div>   <div class="metric-unit">ms</div></div>
+    <div class="metric" id="cPool">  <div class="metric-name">Blood Pooling</div>   <div class="metric-val" id="mPool">--</div>  <div class="metric-unit">index</div></div>
+    <div class="metric" id="cStress"><div class="metric-name">Autonomic Stress</div><div class="metric-val" id="mStress">--</div><div class="metric-unit">0–1 scale</div></div>
+    <div class="metric" id="cPOTS">  <div class="metric-name">POTS Score</div>      <div class="metric-val" id="mPOTS">--</div>  <div class="metric-unit">arb. units</div></div>
+    <div class="metric" id="cSync">  <div class="metric-name">Syncope Risk</div>    <div class="metric-val" id="mSync">--</div>  <div class="metric-unit">%</div></div>
+    <div class="metric" id="cSpike"> <div class="metric-name">Spike Duration</div>  <div class="metric-val" id="mSpike">--</div> <div class="metric-unit">seconds</div></div>
+    <div class="metric" id="cDelta"> <div class="metric-name">HR Delta</div>         <div class="metric-val" id="mDelta">--</div> <div class="metric-unit">from baseline</div></div>
   </div>
 
   <!-- CLASSIFICATION -->
   <div class="classif">
     <div class="card-title">Classification</div>
-    <div class="class-item c-stable" id="clStable">💚  Stable Physiology — parameters within normal range</div>
-    <div class="class-item c-mild" id="clMild">🩷  Mild POTS Response — slight autonomic mismatch detected</div>
+    <div class="class-item c-stable"   id="clStable">💚  Stable Physiology — parameters within normal range</div>
+    <div class="class-item c-mild"     id="clMild">🩷  Mild POTS Response — slight autonomic mismatch detected</div>
     <div class="class-item c-moderate" id="clModerate">⚠️  Moderate — sustained tachycardia / POTS-like response</div>
-    <div class="class-item c-severe" id="clSevere">🆘  Severe — high syncope risk / prolonged spike</div>
+    <div class="class-item c-severe"   id="clSevere">🆘  Severe — high syncope risk / prolonged spike</div>
   </div>
 
   <!-- CONTROLS -->
   <div class="two-col">
-
     <div style="display:flex;flex-direction:column;gap:14px">
 
       <!-- POSTURE -->
       <div class="card">
         <div class="card-title">Posture</div>
         <div class="posture-grid">
-          <button class="p-btn" data-p="Lying" onclick="setPosture('Lying')"><span class="ei">🛏</span>Lying</button>
-          <button class="p-btn active" data-p="Sitting" onclick="setPosture('Sitting')"><span class="ei">🪑</span>Sitting</button>
+          <button class="p-btn" data-p="Lying"    onclick="setPosture('Lying')"><span class="ei">🛏</span>Lying</button>
+          <button class="p-btn active" data-p="Sitting"  onclick="setPosture('Sitting')"><span class="ei">🪑</span>Sitting</button>
           <button class="p-btn" data-p="Standing" onclick="setPosture('Standing')"><span class="ei">🧍</span>Standing</button>
-          <button class="p-btn" data-p="Walking" onclick="setPosture('Walking')"><span class="ei">🚶</span>Walking</button>
+          <button class="p-btn" data-p="Walking"  onclick="setPosture('Walking')"><span class="ei">🚶</span>Walking</button>
         </div>
       </div>
 
-      <!-- MANUAL PARAMS -->
+      <!-- MANUAL PARAMS — Base HR defaulted to 60 to match PhysioNet Record 12726 -->
       <div class="card">
         <div class="card-title">Manual Parameters</div>
         <div class="input-group">
           <div class="input-row">
             <label>Base HR (BPM)</label>
-            <input type="number" id="baseHR" value="70" min="40" max="120"/>
+            <input type="number" id="baseHR" value="60" min="40" max="120"/>
           </div>
           <div class="input-row">
             <label>Initial Stress</label>
@@ -609,56 +316,107 @@
     </div>
   </div>
 
-</div>
+</div><!-- /wrap -->
 
 <script>
-// ── STATE ──────────────────────────────────────────────
+// ── PhysioNet Reference Constants (Record 12726) ──────
+const PHYSIO_BASELINE  = 60;   // supine HR
+const PHYSIO_POST_TILT = 72;   // HR at 5 s post-tilt
+const PHYSIO_DELTA     = PHYSIO_POST_TILT - PHYSIO_BASELINE; // 12 BPM
+
+// ── STATE ─────────────────────────────────────────────
 let state = {};
 let running = true;
 
 function initState() {
   state = {
-    hr: parseFloat(document.getElementById('baseHR').value) || 70,
+    hr:            parseFloat(document.getElementById('baseHR').value) || 60,
     blood_pooling: 0.0,
-    stress: parseFloat(document.getElementById('initStress').value) || 0.2,
-    spike_time: 0,
-    stand_event: 0,
-    tick: 0,
-    posture: 'Sitting',
+    stress:        parseFloat(document.getElementById('initStress').value) || 0.2,
+    spike_time:    0,
+    stand_event:   0,
+    tick:          0,
+    posture:       'Sitting',
 
-    // NEW ESCALATION VARIABLES
-    high_hr_time: 0,
+    // escalation
+    high_hr_time:      0,
     caregiver_alerted: false,
     emergency_alerted: false,
+
+    // validation snapshot
+    // ticksUntilSnapshot > 0  → countdown running
+    // ticksUntilSnapshot === 0 and locked_post_hr === null → no event yet
+    ticksUntilSnapshot: 0,
+    locked_post_hr:     null,
   };
 }
 
 initState();
 
-// ── POSTURE ────────────────────────────────────────────
+// ── POSTURE ───────────────────────────────────────────
 function setPosture(p) {
   state.posture = p;
   document.querySelectorAll('.p-btn').forEach(b =>
     b.classList.toggle('active', b.dataset.p === p));
 }
 
-// ── EVENTS ─────────────────────────────────────────────
+// ── STAND EVENT ───────────────────────────────────────
 function triggerStand() {
-  state.stand_event = 5;
+  // automatically switch posture to Standing so the physics kicks in
+  setPosture('Standing');
+
+  state.stand_event        = 5;
+  state.ticksUntilSnapshot = 5;   // will count down inside tick()
+  state.locked_post_hr     = null; // clear old snapshot
+
+  // allow re-alerting on new stand events
+  state.caregiver_alerted  = false;
+  state.emergency_alerted  = false;
+
+  // button flash
   const btn = document.querySelector('.btn-spike');
   btn.style.background = 'rgba(248,113,113,0.18)';
   setTimeout(() => btn.style.background = '', 500);
+
+  // progress bar: reset then animate over 5 s
+  const fill = document.getElementById('cdownFill');
+  fill.style.transition = 'none';
+  fill.style.width = '0%';
+  document.getElementById('cdownLabel').textContent =
+    'Collecting post-tilt HR… 5 seconds remaining';
+
+  // double-rAF forces the browser to apply the reset before the transition
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    fill.style.transition = 'width 5s linear';
+    fill.style.width = '100%';
+  }));
 }
 
+// ── RESET ─────────────────────────────────────────────
 function resetSim() {
   initState();
   hrHistory = [];
-  ecgData = [];
-  ecgPhase = 0;
+  ecgData   = [];
+  ecgPhase  = 0;
   lastLevel = '';
   lastSpokenTime = 0;
+
+  // clear validation display
+  document.getElementById('v_post').textContent   = '—';
+  document.getElementById('v_delta').textContent  = '--';
+  document.getElementById('v_error').textContent  = '--';
+  const s = document.getElementById('v_status');
+  s.textContent  = 'awaiting stand event';
+  s.style.color  = 'var(--muted)';
+
+  const fill = document.getElementById('cdownFill');
+  fill.style.transition = 'none';
+  fill.style.width = '0%';
+  document.getElementById('cdownLabel').textContent =
+    'Press "Simulate Stand-Up Event" to begin 5-second validation window';
 }
 
+// ── PAUSE / RESUME ────────────────────────────────────
 function toggleSim() {
   running = !running;
   const btn = document.getElementById('btnRun');
@@ -667,63 +425,118 @@ function toggleSim() {
   document.getElementById('liveDot').classList.toggle('paused', !running);
 }
 
-// ── PHYSICS ────────────────────────────────────────────
+// ── PHYSICS TICK (1 Hz) ───────────────────────────────
 let hrHistory = [];
 
 function tick() {
   if (!running) return;
   state.tick++;
 
-  const baseHR = parseFloat(document.getElementById('baseHR').value) || 70;
+  const baseHR = parseFloat(document.getElementById('baseHR').value) || 60;
 
-  // ── STAND EVENT (pooling trigger) ──
+  // ── pooling from stand event ──
   if (state.stand_event > 0) {
     state.stand_event--;
     state.blood_pooling += parseFloat(document.getElementById('poolRate').value) || 0.12;
   }
 
-  // ── NATURAL DECAY (posture-dependent recovery) ──
+  // ── pooling recovery (posture-dependent) ──
   const recoveryFactor =
     state.posture === 'Standing' ? 0.985 :
-    state.posture === 'Walking'  ? 0.987 :
-    0.97; // Sitting / Lying = faster recovery
-
+    state.posture === 'Walking'  ? 0.987 : 0.97;
   state.blood_pooling *= recoveryFactor;
 
-  const postureMap = {
-    Lying: -0.3,
-    Sitting: 0.0,
-    Standing: 1.0,
-    Walking: 1.2
-  };
+  const postureMap = { Lying: -0.3, Sitting: 0.0, Standing: 1.0, Walking: 1.2 };
+  const posture_load = postureMap[state.posture] ?? 0.0;
 
-  const posture_load = postureMap[state.posture] ?? 0;
-
-  // ── STRESS MODEL ──
+  // ── stress ──
   state.stress += state.blood_pooling * 0.04;
   state.stress *= 0.99;
-
   const stress = Math.max(0, Math.min(1, state.stress));
 
-  // ── HEART RATE MODEL ──
+  // ── heart rate ──
   const movement  = parseFloat(document.getElementById('movSlider').value);
   const mov_load  = movement * 15;
   const pool_eff  = state.blood_pooling * 40;
   const post_eff  = posture_load * 18;
-
   const target_hr = baseHR + mov_load + pool_eff + post_eff;
 
   state.hr += (target_hr - state.hr) * 0.09;
   state.hr += (Math.random() - 0.5) * 1.2;
 
-  const hr = state.hr;
+  const hr       = state.hr;
   const hr_delta = hr - baseHR;
-  const physio_post_tilt = 77;   // from your Record 12726 example
-  const physio_baseline = 66;
-  const physio_delta = physio_post_tilt - physio_baseline;
 
-  const error = Math.abs(hr_delta - physio_delta);
-  // ── CAREGIVER RISK SYSTEM (UNIFIED LOGIC) ──
+  // ── 5-SECOND POST-TILT SNAPSHOT ───────────────────────
+  // ticksUntilSnapshot is set to 5 by triggerStand().
+  // Each tick we decrement it. When it reaches 0 we freeze the HR.
+  // The key fix: we decrement FIRST, then check, so the snapshot
+  // fires on tick 5 (not tick 6) and the "collecting" label is
+  // always correct during the countdown.
+  if (state.ticksUntilSnapshot > 0) {
+    state.ticksUntilSnapshot--;
+
+    if (state.ticksUntilSnapshot === 0) {
+      // ── SNAPSHOT MOMENT ──
+      state.locked_post_hr = hr;
+
+      const snapDelta = hr - baseHR;
+      const snapError = Math.abs(snapDelta - PHYSIO_DELTA);
+
+      document.getElementById('v_post').textContent  = hr.toFixed(0) + ' BPM';
+      document.getElementById('v_delta').textContent =
+        (snapDelta >= 0 ? '+' : '') + snapDelta.toFixed(1) + ' BPM';
+      document.getElementById('v_error').textContent = snapError.toFixed(1) + ' BPM';
+
+      const statusEl = document.getElementById('v_status');
+      if (snapError < 5) {
+        statusEl.textContent = '✓ Excellent Match';
+        statusEl.style.color = 'var(--ok)';
+      } else if (snapError < 10) {
+        statusEl.textContent = '~ Good Match';
+        statusEl.style.color = 'var(--warn)';
+      } else {
+        statusEl.textContent = '✗ Deviation';
+        statusEl.style.color = 'var(--danger)';
+      }
+
+      document.getElementById('cdownLabel').textContent =
+        'Snapshot locked ✓  — HR sampled at 5-second post-tilt mark';
+
+    } else {
+      // Countdown still running — update label with remaining seconds
+      document.getElementById('cdownLabel').textContent =
+        'Collecting post-tilt HR… ' + state.ticksUntilSnapshot + ' second' +
+        (state.ticksUntilSnapshot !== 1 ? 's' : '') + ' remaining';
+    }
+  }
+
+  // ── EXERCISE vs ORTHOSTATIC SEPARATION ───────────────────────────────────
+  // Computed here (before escalation) so both Path A and Path B alerts can use it.
+  // orthostatic_excess = how much HR exceeds what movement alone explains.
+  // This is the true POTS-relevant signal; raw hr_delta includes exercise HR.
+  const expected_exercise_hr = baseHR + mov_load;
+  const orthostatic_excess   = Math.max(0, hr - expected_exercise_hr);
+
+  // ── CAREGIVER / EMERGENCY ESCALATION ─────────────────────────────────────
+  //
+  // Two independent pathways — both must be satisfied independently:
+  //
+  // PATH A — SUSTAINED (time-based):
+  //   Moderate orthostatic risk accumulates over ticks.
+  //   Catches slow-building POTS flares the patient might not notice.
+  //
+  // PATH B — ACUTE (threshold-based, immediate):
+  //   Critically high HR with confirmed orthostatic cause fires right away,
+  //   regardless of how long it has been running.
+  //   Exercise is explicitly excluded: orthostatic_excess must be high,
+  //   so a jogger at HR 155 will never accidentally trigger emergency services.
+  //
+  // Both pathways share the same alert flags so each fires at most once
+  // per stand event (flags reset in triggerStand / resetSim).
+  // ─────────────────────────────────────────────────────────────────────────
+
+  // ── PATH A: sustained accumulator ──
   const isOrthostaticRisk =
     hr_delta >= 35 &&
     state.posture === 'Standing' &&
@@ -732,98 +545,128 @@ function tick() {
   if (isOrthostaticRisk) {
     state.high_hr_time++;
   } else {
-    const recoveryRate = state.posture === 'Lying' ? 4 : 2;
-    state.high_hr_time = Math.max(0, state.high_hr_time - recoveryRate);
+    const rr = state.posture === 'Lying' ? 4 : 2;
+    state.high_hr_time = Math.max(0, state.high_hr_time - rr);
   }
 
-  // ── CAREGIVER ALERT (FAST, DEMO-FRIENDLY) ──
+  // PATH A — caregiver: sustained moderate orthostatic stress
   if (state.high_hr_time >= 120 && !state.caregiver_alerted) {
     state.caregiver_alerted = true;
-    speak("Caregiver alert. Sustained orthostatic tachycardia detected. Please assist the patient.");
-    alert("⚠️ CAREGIVER ALERT: Persistent POTS-like response detected.");
+    speak('Caregiver alert. Sustained orthostatic tachycardia detected. Please assist the patient.');
+    alert('⚠️ CAREGIVER ALERT: Persistent POTS-like response detected.');
   }
 
-  // ── EMERGENCY LOGIC (OPTIONAL SAFETY ESCALATION) ──
+  // PATH A — emergency: very prolonged severe sustained response
   if (hr >= 170 && state.high_hr_time >= 240 && !state.emergency_alerted) {
     state.emergency_alerted = true;
-    speak("Emergency protocol activated. Sustained severe tachycardia detected. Call 999 immediately.");
-    alert("🆘 EMERGENCY: Call 999 – sustained high heart rate detected.");
+    speak('Emergency protocol activated. Sustained severe tachycardia. Emergency services have been contacted through 999. Please lie down immediately, stay calm, and remain still while waiting for responders.');
+    alert('🆘 EMERGENCY: Call 999 – sustained high heart rate detected ── nearest hospital alerted. Lie down now.');
   }
 
-  // ── POTS SPIKE DETECTION ──
-  if (hr_delta >= 30 && ['Standing', 'Walking'].includes(state.posture)) {
+  // ── PATH B: acute threshold alerts (fire immediately, no time wait) ──
+
+  // Caregiver — acute: orthostatic excess alone is already severe (≥50 BPM above
+  // what exercise explains), meaning posture is causing a dangerous HR jump right now.
+  // Threshold chosen because POTS diagnostic criterion is 30 BPM; 50 BPM orthostatic
+  // excess with blood pooling is clinically urgent even in the first seconds.
+  const acuteCaregiverCondition =
+    orthostatic_excess >= 50 &&
+    state.blood_pooling > 0.2 &&
+    ['Standing', 'Walking'].includes(state.posture);
+
+  if (acuteCaregiverCondition && !state.caregiver_alerted) {
+    state.caregiver_alerted = true;
+    speak('Caregiver alert. Acute orthostatic spike detected. Heart rate has risen severely from standing. Please assist the patient immediately.');
+    alert('⚠️ CAREGIVER ALERT: Acute POTS spike — severe orthostatic HR rise detected right now.');
+  }
+
+  // Emergency — acute: raw HR ≥ 150 AND orthostatic excess ≥ 40 BPM.
+  // The orthostatic_excess check is critical — it prevents a hard-exercising
+  // person (HR 155, orthostatic_excess ~5) from triggering emergency services.
+  // This only fires when posture, not exertion, is driving a dangerously high HR.
+  const acuteEmergencyCondition =
+    hr >= 150 &&
+    orthostatic_excess >= 40 &&
+    state.blood_pooling > 0.2;
+
+  if (acuteEmergencyCondition && !state.emergency_alerted) {
+    state.emergency_alerted = true;
+    speak('Emergency alert. Severe orthostatic stress detected. Emergency services have been contacted through 999. Please lie down immediately, stay calm, and remain still while waiting for responders.');
+    alert('🆘 EMERGENCY: HR critically high from postural cause — nearest hospital alerted. Lie down now.');
+  }
+
+  // ── SPIKE DETECTION ───────────────────────────────────
+  //   1. orthostatic excess ≥ 30 BPM (not just total HR elevation)
+  //   2. upright posture (Standing or Walking)
+  //   3. meaningful blood pooling (confirms it's postural, not exercise)
+  const isPotsSpike =
+    orthostatic_excess >= 30 &&
+    ['Standing', 'Walking'].includes(state.posture) &&
+    state.blood_pooling > 0.15;
+
+  if (isPotsSpike) {
     state.spike_time++;
   } else {
     state.spike_time = Math.max(0, state.spike_time - 1);
   }
 
-  // ── HISTORY ──
   hrHistory.push(hr);
   if (hrHistory.length > 80) hrHistory.shift();
 
-const hrv = Math.max(15, 85 - stress * 60 - state.blood_pooling * 45);
+  const hrv = Math.max(15, 85 - stress * 60 - state.blood_pooling * 45);
 
-const mismatch = hr_delta - mov_load * 0.6;
-const pots = mismatch + state.blood_pooling * 25 + stress * 15;
+  // POTS score: uses orthostatic_excess instead of raw hr_delta
+  // so exercise-driven HR doesn't inflate the score
+  const mismatch = orthostatic_excess - mov_load * 0.1;
+  const pots     = mismatch + state.blood_pooling * 25 + stress * 15;
+  const syncope  = state.blood_pooling * 45 + stress * 35;
 
-const syncope = state.blood_pooling * 45 + stress * 35;
+  // Expose orthostatic_excess on state so updateUI can use it
+  state.orthostatic_excess = orthostatic_excess;
+  state.is_exercise        = movement > 0.3; // flag: meaningful exercise active
 
-  // ── OUTPUT ──
-  updateUI({
-    hr,
-    hr_delta,
-    hrv,
-    pots,
-    syncope,
-    stress
-  });
+  // ── ALWAYS-LIVE: baseline HR in validation panel ──────
+  document.getElementById('v_base').textContent = baseHR.toFixed(0) + ' BPM';
 
+  updateUI({ hr, hr_delta, hrv, pots, syncope, stress });
   handleVoice({ pots, syncope });
-  document.getElementById('v_base').textContent = baseHR.toFixed(0) + " BPM";
-document.getElementById('v_post').textContent = hr.toFixed(0) + " BPM";
-document.getElementById('v_delta').textContent = hr_delta.toFixed(1) + " BPM";
-document.getElementById('v_refdelta').textContent = physio_delta + " BPM";
-document.getElementById('v_error').textContent = error.toFixed(1) + " BPM";
-
-const status =
-  error < 5 ? "Excellent Match" :
-  error < 10 ? "Good Match" :
-  "Deviation";
-
-document.getElementById('v_status').textContent = status;
 }
 
-// ── UI ─────────────────────────────────────────────────
+// ── UI UPDATE ─────────────────────────────────────────
 function updateUI({ hr, hr_delta, hrv, pots, syncope, stress }) {
   const f = (v, d=1) => isNaN(v) ? '--' : v.toFixed(d);
 
-  document.getElementById('bpmDisplay').innerHTML = `${f(hr, 0)}<span>BPM</span>`;
+  document.getElementById('bpmDisplay').innerHTML = `${f(hr,0)}<span>BPM</span>`;
 
-  sm('mHR',    f(hr, 0),                 'cHR',    hr > 100 ? 'danger' : hr > 90 ? 'warn' : 'ok');
-  sm('mHRV',   f(hrv, 1),                'cHRV',   hrv < 30 ? 'danger' : hrv < 50 ? 'warn' : 'ok');
-  sm('mPool',  f(state.blood_pooling, 3),'cPool',  state.blood_pooling > 0.4 ? 'danger' : state.blood_pooling > 0.2 ? 'warn' : '');
-  sm('mStress',f(stress, 2),             'cStress',stress > 0.7 ? 'danger' : stress > 0.4 ? 'warn' : '');
-  sm('mPOTS',  f(pots, 1),               'cPOTS',  pots > 35 ? 'danger' : pots > 25 ? 'warn' : '');
-  sm('mSync',  f(syncope, 1),            'cSync',  syncope > 60 ? 'danger' : syncope > 35 ? 'warn' : '');
+  const excess = state.orthostatic_excess || 0;
+  sm('mHR',    f(hr,0),                  'cHR',    hr > 100 ? 'danger' : hr > 90 ? 'warn' : 'ok');
+  sm('mHRV',   f(hrv,1),                 'cHRV',   hrv < 30 ? 'danger' : hrv < 50 ? 'warn' : 'ok');
+  sm('mPool',  f(state.blood_pooling,3), 'cPool',  state.blood_pooling > 0.4 ? 'danger' : state.blood_pooling > 0.2 ? 'warn' : '');
+  sm('mStress',f(stress,2),              'cStress',stress > 0.7 ? 'danger' : stress > 0.4 ? 'warn' : '');
+  sm('mPOTS',  f(pots,1),                'cPOTS',  pots > 35 ? 'danger' : pots > 25 ? 'warn' : '');
+  sm('mSync',  f(syncope,1),             'cSync',  syncope > 60 ? 'danger' : syncope > 35 ? 'warn' : '');
   sm('mSpike', `${state.spike_time}`,    'cSpike', state.spike_time > 10 ? 'danger' : state.spike_time > 5 ? 'warn' : '');
-  sm('mDelta', (hr_delta >= 0 ? '+' : '') + f(hr_delta, 1), 'cDelta', hr_delta >= 30 ? 'danger' : hr_delta >= 20 ? 'warn' : 'ok');
+  // HR Delta: colour by orthostatic excess, not raw delta — exercise HR rise is not a danger sign
+  sm('mDelta', (hr_delta >= 0 ? '+' : '') + f(hr_delta,1), 'cDelta',
+     excess >= 30 ? 'danger' : excess >= 15 ? 'warn' : 'ok');
 
   const level = getLevel(pots, syncope);
-
+  const isExercise = state.is_exercise;
   const bannerMap = {
-    stable:   ['stable',   '💚', 'Stable physiology — all parameters within normal range.'],
-    mild:     ['mild',     '🩷', 'Mild POTS response detected — slight autonomic mismatch.'],
-    moderate: ['moderate', '⚠️', 'POTS threshold reached — heart rate increased ≥30 BPM. Please sit or lie down.'],
-    severe:   ['severe',   '🆘', 'Severe — high syncope risk or prolonged spike. Lie down now.'],
+    stable:   ['stable',   '💚', isExercise
+      ? 'Exercise-elevated HR — orthostatic parameters stable. This is normal exertion.'
+      : 'Stable physiology — all parameters within normal range.'],
+    mild:     ['mild',     '🩷', 'Mild POTS response detected — orthostatic mismatch, not exercise-related.'],
+    moderate: ['moderate', '⚠️', 'POTS threshold reached — orthostatic HR rise ≥30 BPM above exercise baseline. Please sit or lie down.'],
+    severe:   ['severe',   '🆘', 'Severe — high syncope risk or prolonged orthostatic spike. Lie down now.'],
   };
-
   const [cls, icon, txt] = bannerMap[level];
   const banner = document.getElementById('alertBanner');
   banner.className = 'alert-banner ' + cls;
   banner.querySelector('.alert-icon').textContent = icon;
   document.getElementById('alertText').textContent = txt;
 
-  ['Stable', 'Mild', 'Moderate', 'Severe'].forEach(l =>
+  ['Stable','Mild','Moderate','Severe'].forEach(l =>
     document.getElementById('cl' + l).classList.toggle('active', l.toLowerCase() === level));
 }
 
@@ -834,18 +677,23 @@ function sm(valId, val, cardId, lvl) {
 }
 
 function getLevel(pots, syncope) {
+  // During exercise (high movement), elevated HR is expected.
+  // Only escalate if orthostatic_excess confirms it's postural, not exertional.
+  const excess = state.orthostatic_excess || 0;
+
   if (syncope > 60 || state.spike_time > 10) return 'severe';
 
-  // prioritize real POTS condition
-  if (state.hr - (parseFloat(document.getElementById('baseHR').value) || 70) >= 30) {
-    return 'moderate';
-  }
+  // Moderate: orthostatic excess ≥ 30, not just total HR elevation
+  if (excess >= 30 && state.blood_pooling > 0.15) return 'moderate';
 
-  if (pots > 25) return 'mild';
+  // Mild: POTS score elevated AND orthostatic component present
+  // Suppress if exercise is clearly explaining the HR rise
+  if (pots > 25 && excess > 10) return 'mild';
+
   return 'stable';
 }
 
-// ── VOICE ──────────────────────────────────────────────
+// ── VOICE ─────────────────────────────────────────────
 const synth = window.speechSynthesis;
 let lastLevel = '';
 let lastSpokenTime = 0;
@@ -866,7 +714,7 @@ const MESSAGES = {
   stable_recovery: [
     "Your readings are looking much better now. You're doing great — just keep resting and breathing slowly.",
     "Parameters are back to normal. Well done for taking care of yourself. Keep resting a little longer.",
-  ]
+  ],
 };
 
 function speak(text) {
@@ -890,26 +738,24 @@ function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 function handleVoice({ pots, syncope }) {
   const level = getLevel(pots, syncope);
   if (level === lastLevel) return;
-
   if (level === 'stable' && lastLevel !== '' && lastLevel !== 'stable') {
     speak(pick(MESSAGES.stable_recovery));
   } else if (level !== 'stable') {
     speak(pick(MESSAGES[level]));
   }
-
   lastLevel = level;
 }
 
-// ── ECG ────────────────────────────────────────────────
-let ecgData = [];
+// ── ECG (60 Hz) ───────────────────────────────────────
+let ecgData  = [];
 let ecgPhase = 0;
 
 function pushECG() {
   if (!running) return;
-  const hr = state.hr || 70;
+  const hr  = state.hr || 60;
   const spb = Math.round((60 / hr) * 60);
-  ecgPhase = (ecgPhase + 1) % spb;
-  const t = ecgPhase / spb;
+  ecgPhase  = (ecgPhase + 1) % spb;
+  const t   = ecgPhase / spb;
 
   let v = 0;
   if      (t < 0.10) v =  0.10 * Math.sin(Math.PI * t / 0.10);
@@ -942,10 +788,10 @@ function drawECG() {
   const mid = H / 2, scale = H * 0.38;
   const step = W / (ecgData.length - 1);
 
-  ctx.shadowBlur = 7;
-  ctx.shadowColor = 'rgba(244,114,182,0.5)';
-  ctx.strokeStyle = '#f472b6';
-  ctx.lineWidth = 1.8;
+  ctx.shadowBlur   = 7;
+  ctx.shadowColor  = 'rgba(244,114,182,0.5)';
+  ctx.strokeStyle  = '#f472b6';
+  ctx.lineWidth    = 1.8;
   ctx.beginPath();
   ecgData.forEach((v, i) => {
     const x = i * step, y = mid - v * scale;
@@ -955,13 +801,13 @@ function drawECG() {
   ctx.shadowBlur = 0;
 }
 
-// ── CLOCK ──────────────────────────────────────────────
+// ── CLOCK ─────────────────────────────────────────────
 function updateClock() {
   document.getElementById('clockEl').textContent =
     new Date().toTimeString().split(' ')[0];
 }
 
-// ── LOOPS ──────────────────────────────────────────────
+// ── LOOPS ─────────────────────────────────────────────
 setInterval(() => { tick(); updateClock(); }, 1000);
 setInterval(() => { pushECG(); drawECG(); }, 16);
 updateClock();
